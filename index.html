@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldFirst — Publish a website with Claude + GitHub (team guide)</title>
+  <meta name="description" content="Step-by-step: create a GitHub account, connect it to Claude, and publish websites to GitHub Pages — the WorldFirst marketing team flow." />
+  <style>
+    :root{
+      --ink:#16161d; --soft:#4a4a57; --coral:#ff4f3f; --coral-d:#e23c2d;
+      --bg:#fff; --bg-soft:#f6f6f4; --line:#e7e7e2; --code-bg:#15151c; --code-ink:#e9e9ef;
+      --max:1180px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--coral-d);text-decoration:none}
+    a:hover{text-decoration:underline}
+    code{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+    pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:14px 0;font-size:14px;line-height:1.55}
+    pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+    .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--coral)}
+    .nav .tag{font-size:13px;color:var(--soft);font-weight:500}
+
+    .hero{padding:64px 0 28px}
+    .eyebrow{color:var(--coral);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+    h1{font-size:46px;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:16px;max-width:18ch}
+    .lede{font-size:19px;color:var(--soft);max-width:60ch}
+    .meta{margin-top:20px;font-size:14px;color:var(--soft)}
+
+    .layout{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:32px 0 80px;align-items:start}
+    .toc{position:sticky;top:96px;font-size:14px}
+    .toc h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+    .toc a{display:block;color:var(--soft);padding:6px 0;border-left:2px solid var(--line);padding-left:14px}
+    .toc a:hover{color:var(--ink);border-color:var(--coral);text-decoration:none}
+
+    .content h2{font-size:30px;letter-spacing:-.02em;margin:48px 0 8px;padding-top:8px}
+    .content h2:first-child{margin-top:0}
+    .content h3{font-size:19px;margin:28px 0 6px}
+    .content p{margin:10px 0;color:#2c2c36}
+    .content ul,.content ol{margin:12px 0 12px 22px}
+    .content li{margin:7px 0}
+    .content hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+
+    .step{display:flex;gap:18px;margin:22px 0;align-items:flex-start}
+    .step .n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+    .step .body{flex:1}
+    .step .body h3{margin-top:2px}
+
+    .callout{border-radius:12px;padding:16px 18px;margin:18px 0;font-size:15px;border:1px solid var(--line);background:var(--bg-soft)}
+    .callout.tip{border-color:#bfe3c8;background:#f0faf2}
+    .callout.warn{border-color:#f6c9a8;background:#fdf3ea}
+    .callout.key{border-color:#ffc6bf;background:#fff2f0}
+    .callout b{display:block;margin-bottom:4px}
+
+    .pill{display:inline-block;font-size:12px;font-weight:600;color:var(--coral-d);background:#fff2f0;border:1px solid #ffc6bf;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+
+    table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+
+    .copybtn{float:right;font-size:12px;color:var(--soft);cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+    .copybtn:hover{color:var(--ink)}
+
+    footer{border-top:1px solid var(--line);padding:32px 0;color:var(--soft);font-size:14px}
+
+    @media(max-width:860px){
+      .layout{grid-template-columns:1fr}
+      .toc{display:none}
+      h1{font-size:34px}
+      .hero{padding:44px 0 16px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo"><span class="dot"></span> WorldFirst</div>
+      <span class="tag">Team guide · Publishing with Claude + GitHub</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Marketing team handbook</div>
+      <h1>Publish a website with Claude &amp; GitHub</h1>
+      <p class="lede">A one-time setup to connect your own GitHub account to Claude, then a repeatable flow to put any page live on the web — in minutes, for free. No prior coding needed.</p>
+      <p class="meta">Audience: WorldFirst marketing team · Time to set up: ~10 minutes · Cost: free</p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <nav class="toc">
+      <h4>On this page</h4>
+      <a href="#how">How it fits together</a>
+      <a href="#setup">Part 1 · One-time setup</a>
+      <a href="#publish">Part 2 · Publish a site</a>
+      <a href="#update">Part 3 · Update a live site</a>
+      <a href="#easy">The easy way</a>
+      <a href="#team">Team conventions</a>
+      <a href="#trouble">Troubleshooting</a>
+    </nav>
+
+    <main class="content">
+
+      <h2 id="how">How it fits together</h2>
+      <p>Three pieces, and it helps to know what each one does:</p>
+      <table>
+        <tr><th>Piece</th><th>What it is</th><th>Who it belongs to</th></tr>
+        <tr><td><b>Claude</b></td><td>Does the work — writes the page, runs the commands, deploys it.</td><td>Your Claude team account.</td></tr>
+        <tr><td><b>GitHub</b></td><td>Stores the website files and hosts the live page (GitHub Pages).</td><td><b>Your own</b> GitHub account.</td></tr>
+        <tr><td><b>The connection</b></td><td>A GitHub login saved on <i>your computer</i> that Claude uses on your behalf.</td><td>Lives on your machine — set up once.</td></tr>
+      </table>
+      <div class="callout key">
+        <b>The key idea</b>
+        Claude has no GitHub access of its own. It uses whatever GitHub login is saved on the computer it's running on. So each teammate connects <i>their own</i> GitHub account once — after that, Claude can publish for them.
+      </div>
+
+      <hr/>
+
+      <h2 id="setup">Part 1 · One-time setup <span class="pill">do this once</span></h2>
+      <p>Each person does this on their own computer. You can hand most of it to Claude — copy the prompts in the blue boxes straight into Claude.</p>
+
+      <div class="step"><div class="n">1</div><div class="body">
+        <h3>Create your GitHub account</h3>
+        <p>Go to <a href="https://github.com/signup" target="_blank">github.com/signup</a> and sign up with your <b>@worldfirst / work email</b>. Pick a clear username — we suggest the convention <code>wf-firstname</code> (e.g. <code>wf-cathy</code>) so the team is easy to recognise.</p>
+        <p>Verify your email, and you're done. The free plan is all you need to publish public sites.</p>
+      </div></div>
+
+      <div class="step"><div class="n">2</div><div class="body">
+        <h3>Get access to the team's sites <span class="pill">recommended</span></h3>
+        <p>So your work lives alongside everyone else's (not scattered across personal accounts), ask the team admin to either:</p>
+        <ul>
+          <li><b>Add you to the WorldFirst GitHub Organisation</b> (the clean long-term model), or</li>
+          <li><b>Invite you as a collaborator</b> on the specific site repo you'll work on.</li>
+        </ul>
+        <p>You'll get an email invite — accept it. You can still publish under your own account without this; it just keeps things tidier.</p>
+      </div></div>
+
+      <div class="step"><div class="n">3</div><div class="body">
+        <h3>Make sure the tools are installed</h3>
+        <p>You need <b>Git</b> and the <b>GitHub CLI</b>. The simplest check: ask Claude.</p>
+        <div class="callout tip"><b>Paste into Claude</b>“Check whether git and the GitHub CLI (gh) are installed on this machine, and install them if they're missing.”</div>
+        <p>If you'd rather do it yourself:</p>
+        <pre><code># Windows (PowerShell)
+winget install --id Git.Git -e
+winget install --id GitHub.cli -e
+
+# Mac (Terminal)
+brew install git gh</code></pre>
+      </div></div>
+
+      <div class="step"><div class="n">4</div><div class="body">
+        <h3>Connect your GitHub account to Claude</h3>
+        <p>This is the one step that links everything. Run:</p>
+        <pre><code>gh auth login</code></pre>
+        <p>Answer the prompts: <b>GitHub.com</b> → <b>HTTPS</b> → <b>Yes</b> (authenticate Git) → <b>Login with a web browser</b>. Copy the one-time code it shows you, press Enter, and approve in the browser that opens.</p>
+        <div class="callout tip"><b>Or just ask Claude</b>“Help me log in to my GitHub account with the gh CLI.” Claude will run the command and walk you through the browser step.</div>
+      </div></div>
+
+      <div class="step"><div class="n">5</div><div class="body">
+        <h3>Confirm it worked</h3>
+        <pre><code>gh auth status</code></pre>
+        <p>You should see <code>✓ Logged in to github.com account &lt;your-username&gt;</code>. That's it — Claude can now publish for you.</p>
+      </div></div>
+
+      <hr/>
+
+      <h2 id="publish">Part 2 · Publish a website <span class="pill">repeatable</span></h2>
+      <p>This is the exact flow we use. Steps 1–4 are what Claude runs for you; they're here so you understand what's happening.</p>
+
+      <div class="step"><div class="n">1</div><div class="body">
+        <h3>Put your site in a folder</h3>
+        <p>At minimum you need one file, <code>index.html</code>, in a folder of its own. Claude can create this from a description, or you can drop in files you already have.</p>
+      </div></div>
+
+      <div class="step"><div class="n">2</div><div class="body">
+        <h3>Create the repository and push it</h3>
+        <pre><code># run from inside your site folder
+git init -b main
+git add .
+git commit -m "Initial site"
+gh repo create my-site-name --public --source=. --remote=origin --push</code></pre>
+        <p>Use a clear, lowercase repo name (e.g. <code>spring-campaign-lp</code>). The live URL is built from it.</p>
+      </div></div>
+
+      <div class="step"><div class="n">3</div><div class="body">
+        <h3>Turn on GitHub Pages</h3>
+        <pre><code>gh api -X POST repos/&lt;your-username&gt;/my-site-name/pages \
+  -f "source[branch]=main" -f "source[path]=/"</code></pre>
+        <p>(Or on github.com: open the repo → <b>Settings</b> → <b>Pages</b> → Source = <b>main</b> / <b>/ (root)</b> → Save.)</p>
+      </div></div>
+
+      <div class="step"><div class="n">4</div><div class="body">
+        <h3>Open your live site</h3>
+        <p>After ~1 minute it's live at:</p>
+        <pre><code>https://&lt;your-username&gt;.github.io/my-site-name/</code></pre>
+        <p>Share that URL. It's served over HTTPS automatically.</p>
+      </div></div>
+
+      <hr/>
+
+      <h2 id="update">Part 3 · Update a live site</h2>
+      <p>Edit your files, then push the change — the live page refreshes in under a minute:</p>
+      <pre><code>git add .
+git commit -m "Update headline and CTA"
+git push</code></pre>
+      <p>Or simply tell Claude what to change and ask it to push.</p>
+
+      <hr/>
+
+      <h2 id="easy">The easy way: just ask Claude</h2>
+      <p>Once Part 1 is done, you rarely need the commands above. Claude does the whole flow from plain English. Example prompts:</p>
+      <div class="callout tip"><b>Create &amp; publish</b>“Build a one-page landing page for &lt;campaign&gt; with this copy: … and publish it to GitHub Pages under my account. Give me the live URL.”</div>
+      <div class="callout tip"><b>Update</b>“Change the hero headline on my &lt;site&gt; to ‘…’ and push it live.”</div>
+      <div class="callout tip"><b>From files you have</b>“Publish the files in this folder as a GitHub Pages site.”</div>
+
+      <hr/>
+
+      <h2 id="team">Team conventions</h2>
+      <ul>
+        <li><b>Names:</b> usernames as <code>wf-firstname</code>; repos lowercase-with-hyphens, descriptive (<code>q3-seller-lp</code>, not <code>test2</code>).</li>
+        <li><b>Public vs private:</b> GitHub Pages sites are public by definition. Don't put anything confidential in the repo (no draft pricing, internal notes, or credentials).</li>
+        <li><b>Compliance first:</b> get marketing/legal sign-off <i>before</i> a customer-facing page goes live — especially any rate, fee, or comparison claim. (See the brand voice guide on flagged claims.)</li>
+        <li><b>Custom domains:</b> want a real <code>worldfirst</code> subdomain instead of <code>github.io</code>? Ask Claude or the admin to set up the DNS + custom domain.</li>
+        <li><b>Ownership:</b> prefer publishing under the shared <b>Organisation</b> so sites survive staff changes, rather than a personal account.</li>
+      </ul>
+
+      <hr/>
+
+      <h2 id="trouble">Troubleshooting</h2>
+      <table>
+        <tr><th>Symptom</th><th>Fix</th></tr>
+        <tr><td><code>gh: command not found</code></td><td>The GitHub CLI isn't installed — go back to Setup step 3.</td></tr>
+        <tr><td>Auth status shows the wrong account</td><td>Run <code>gh auth logout</code>, then <code>gh auth login</code> again with the right account.</td></tr>
+        <tr><td>Site shows 404 right after publishing</td><td>Normal for the first 1–2 minutes while Pages builds. Refresh.</td></tr>
+        <tr><td>404 that never resolves</td><td>Check the file is named exactly <code>index.html</code> and that Pages source is <b>main / root</b>.</td></tr>
+        <tr><td>"Permission denied" pushing to a team repo</td><td>You haven't accepted the collaborator/org invite yet (Setup step 2).</td></tr>
+      </table>
+
+      <div class="callout warn" style="margin-top:28px">
+        <b>Security note</b>
+        Your GitHub login is saved on your computer. Don't share your laptop login or your GitHub password, and never paste a personal access token into a chat. If a device is lost, run <code>gh auth logout</code> and rotate the GitHub password.
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">WorldFirst marketing — internal team guide · Built with Claude · This page itself is a GitHub Pages site (meta, we know).</div>
+  </footer>
+
+  <script>
+    // add copy buttons to code blocks
+    document.querySelectorAll('pre').forEach(function(pre){
+      var b=document.createElement('button');
+      b.className='copybtn';b.textContent='copy';
+      b.onclick=function(){navigator.clipboard.writeText(pre.innerText).then(function(){b.textContent='copied';setTimeout(function(){b.textContent='copy'},1200)})};
+      pre.insertBefore(b,pre.firstChild);
+    });
+  </script>
+</body>
+</html>
